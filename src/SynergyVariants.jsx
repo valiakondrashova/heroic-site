@@ -63,7 +63,7 @@ function SynergyList() {
 
 export function SynergyVariantOne() {
   return (
-    <section className="section synv">
+    <section className="section synv" id="about">
       <div className="synv-inner">
         <p className="section-label">{LABEL}</p>
         <p className="synergy-heading">{HEADING}</p>

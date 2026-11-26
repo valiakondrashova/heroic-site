@@ -138,11 +138,19 @@ export function VacancyDescVariantOne() {
         <aside className="vcv1-related">
           <h2>Related openings</h2>
           {related.map((title) => (
-            <Link key={title} href="/careers/documentation-support-specialist">
-              <p>
-                <RelatedLabel title={title} />
-              </p>
-              <ArrowRight />
+            <Link key={title} className="why-room-row" href="/careers/documentation-support-specialist">
+              <span className="why-room-head">
+                <span className="why-room-mark">
+                  <span className="why-room-plus">+</span>
+                  <svg className="why-room-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M3 12V13H13V12V11H3V12ZM22 12L12 6.2265V17.7735L22 12Z" fill="currentColor" />
+                  </svg>
+                </span>
+                <span className="why-room-title">
+                  <RelatedLabel title={title} />
+                </span>
+              </span>
+              <span className="why-room-line" />
             </Link>
           ))}
         </aside>
@@ -183,9 +191,16 @@ export function MoreOpportunities() {
   )
 }
 
-const CONSENT_ONE =
-  'By ticking this box, I am giving consent to process my personal data provided in the form above and receive marketing communications in accordance with Room 8 Group’s Privacy Policy and Cookies Policy'
-const CONSENT_TWO = 'I consent to receiving marketing communications from Heroic. I can unsubscribe at any moment.'
+function ConsentCopy() {
+  return (
+    <>
+      By ticking this box, I consent to the processing of my personal data in accordance with Room 8 Group&apos;s{' '}
+      <Link href="/privacy">Privacy Policy</Link> and <Link href="/cookies">Cookies Policy</Link>.
+    </>
+  )
+}
+
+const CONSENT_TWO = 'I consent to receiving marketing communications from Heroic. I understand I can unsubscribe at any time.'
 
 function useConsents() {
   return useState([true, true])
@@ -255,7 +270,7 @@ export function ApplyFormVariantOne({
           ) : null}
           <div className="apv-apply-copy">
             <Heading>{title}</Heading>
-            {lede ? <p>Together we will bring games to the next level. Exactly with you.</p> : null}
+            {lede ? <p>Great work starts with great people. Let&apos;s create something extraordinary together.</p> : null}
           </div>
           <div className="apv-apply-marks" aria-hidden="true">
             <img src="/assets/mark-ring.png" alt="" />
@@ -298,7 +313,10 @@ export function ApplyFormVariantOne({
                   accept="application/pdf"
                   onChange={(e) => setFile(e.target.files?.[0]?.name || '')}
                 />
-                <span>{file || 'Upload or drag & drop files (5mb, pdf only)'}</span>
+                <span className="apv-drop-copy">
+                  <strong>{file || 'Upload your CV or portfolio'}</strong>
+                  {!file && <span>Drag and drop a PDF, or browse to upload (max. 5 MB).</span>}
+                </span>
               </label>
               <label className="apv-line apv-line--message">
                 <span>Message</span>
@@ -307,8 +325,8 @@ export function ApplyFormVariantOne({
             </>
           )}
           <div className="apv1-consents">
-            {[CONSENT_ONE, CONSENT_TWO].map((text, i) => (
-              <label key={text} className="apv-check">
+            {[<ConsentCopy key="policy" />, CONSENT_TWO].map((text, i) => (
+              <label key={i} className="apv-check">
                 <input
                   type="checkbox"
                   checked={checks[i]}

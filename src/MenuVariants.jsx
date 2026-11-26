@@ -6,10 +6,11 @@ const services = [
   { label: 'Gameplay trailers', href: '/services/gameplay-trailers' },
   { label: 'Trailers & cinematics', href: '/services/trailers-cinematics' },
   { label: 'User acquisition videos', href: '/services/user-acquisition-videos' },
+  { label: 'AI Workflows', href: '/services/ai-workflows' },
 ]
 
 const primary = [
-  { label: 'About us', href: '/' },
+  { label: 'About', href: '#about' },
   { label: 'Careers', href: '/careers' },
   { label: 'Contacts', href: '/contact' },
 ]

@@ -39,10 +39,11 @@ export default function Menu({ open, onClose }) {
       navigate(href)
       return
     }
-    if (href === '#contact') {
+    if (href === '#contact' || href === '#about') {
+      const id = href.slice(1)
       navigate('/')
       window.setTimeout(() => {
-        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
       }, 50)
       return
     }

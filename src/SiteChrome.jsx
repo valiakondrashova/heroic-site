@@ -42,7 +42,7 @@ export function SiteHeader({ menuOpen = false, onMenu }) {
   }, [path])
 
   return (
-    <header className={`site-header${menuOpen ? ' is-menu' : ''}${scrolled ? ' is-scrolled' : ''}`}>
+    <header className={`site-header${path === '/' ? ' is-home' : ''}${menuOpen ? ' is-menu' : ''}${scrolled ? ' is-scrolled' : ''}`}>
       <Logo onClick={menuOpen ? onMenu : undefined} />
       <button
         className={`site-menu${menuOpen ? ' is-open' : ''}`}
@@ -75,7 +75,7 @@ function FooterColumns() {
         <div className="footer-nav-col">
           <p className="footer-nav-label">Pages</p>
           <div className="footer-nav-links">
-            <Link className={current('/')} href="/">About us</Link>
+            <Link className={current('/')} href="/">Home</Link>
             <Link className={current('/careers')} href="/careers">Careers</Link>
             <Link className={current('/contact')} href="/contact">Contact</Link>
           </div>

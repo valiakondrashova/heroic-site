@@ -99,11 +99,11 @@ export function CtaRing() {
 
 export function CtaLandscape() {
   return (
-    <section className="cta-land" aria-label="Start your journey with Heroic">
-      <ReelFrame fit="height" title="Heroic showreel" clipSeconds={5} />
+    <section className="cta-land" aria-label="Start journey with Heroic">
+      <ReelFrame fit="height" title="Heroic showreel" />
       <div className="cta-land-bar">
         <div className="footer-journey">
-          <p>Start your journey with Heroic</p>
+          <p>Start journey with Heroic</p>
           <Link className="footer-touch" href="/contact">
             Get in touch
             <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">

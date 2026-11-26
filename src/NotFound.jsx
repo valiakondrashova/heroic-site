@@ -1,4 +1,3 @@
-import { SiteFooter } from './SiteChrome.jsx'
 import { Link } from './nav.jsx'
 import { projects } from './projects.js'
 import { ProjectMedia } from './ProjectMedia.jsx'
@@ -15,10 +14,10 @@ export default function NotFound() {
   return (
     <div className="page page--inner page--404">
       <section className="nf">
-        <p className="section-label">404. Page not found</p>
-        <h1>Sorry, the page you’re looking for doesn’t seem to be here.</h1>
+        <p className="section-label">404. Plot twist!</p>
+        <h1>We&apos;ve searched the cutting room floor. No sign of this page.</h1>
         <Link className="footer-touch nf-home" href="/">
-          Go to our home page
+          Roll back to home
           <ArrowRight />
         </Link>
       </section>
@@ -33,7 +32,6 @@ export default function NotFound() {
           />
         ))}
       </div>
-      <SiteFooter />
     </div>
   )
 }

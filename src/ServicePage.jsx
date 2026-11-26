@@ -3,7 +3,7 @@ import { SiteFooter } from './SiteChrome.jsx'
 import CaseStudy from './CaseStudy.jsx'
 import { getService } from './services.js'
 import { ServicesVariantOne } from './ServicesVariants.jsx'
-import { ServiceWorkSelected, WhyChooseUs } from './ServicePageVariants.jsx'
+import { ServiceWorkSelected, ToolsWeUse, WhyChooseUs } from './ServicePageVariants.jsx'
 import { ReelFrame } from './Reel.jsx'
 import { Link } from './nav.jsx'
 
@@ -38,6 +38,7 @@ export default function ServicePage({ slug }) {
         </section>
 
         <ServiceWorkSelected service={service} onOpen={setCaseClip} />
+        {service.slug !== 'ai-workflows' && <ToolsWeUse />}
         <ServicesVariantOne excludeSlug={service.slug} label={null} titlesOnly />
       </div>
       <WhyChooseUs />

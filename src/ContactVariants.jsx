@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export const team = [
   {
@@ -7,8 +7,7 @@ export const team = [
     image: '/assets/contact-team-1.jpg',
     pos: 'center 18%',
     bio: [
-      'Guillaume Carmona is a video game industry veteran with over 20 years of experience managing big marketing teams. Born and raised with video games, he spent over 18 years at UBISOFT, emphasizing autonomy and defining studio and project structure.',
-      'His rich experience in various areas of game development gave him an understanding of the players, the market, society evolution, and the skills to speak a wide range of languages from business units to large-scale project management',
+      'With over 20 years in the video game industry, including 18 years at Ubisoft, Guillaume brings a wealth of experience in game production, marketing, and studio leadership. His understanding of game development, player expectations, and market dynamics helps bridge the gap between creative ambition and commercial objectives, ensuring every project benefits from a clear strategic vision.',
     ],
   },
   {
@@ -17,8 +16,7 @@ export const team = [
     image: '/assets/contact-team-2.jpg',
     pos: 'center 12%',
     bio: [
-      'Sandy Heslop is an experienced CG specialist with a 24-year career encompassing games, film, TV, and advertising.',
-      'Having started his professional journey in 2001, Sandy participated in various Hollywood franchises, such as Avengers, Fast & Furious, Godzilla, Harry Potter, Pirates of the Caribbean, X-Men, and more.',
+      'Sandy brings over 24 years of CG production experience across games, film, television, and advertising. His work spans major Hollywood franchises, including Avengers, Fast & Furious, Godzilla, Harry Potter, Pirates of the Caribbean, and X-Men. He brings that cinematic expertise to Heroic, helping partners turn ambitious creative ideas into compelling visual experiences.',
     ],
   },
   {
@@ -27,8 +25,7 @@ export const team = [
     image: '/assets/contact-team-3.jpg',
     pos: 'center 10%',
     bio: [
-      'Sergey has been a team lead at Heroic for the past three years.',
-      'As an artist with diverse experience, his background in concept art, photorealistic 3D, and sound engineering helps Sergey supervise the team, production quality, and creative processes.',
+      'With a background spanning concept art, photorealistic 3D, and sound engineering, Sergey brings a multidisciplinary perspective to every production. Having led teams at Heroic for the past three years, he oversees creative execution, production quality, and the collaboration between different artistic disciplines. His broad technical and creative understanding helps ensure each project delivers on its artistic vision while meeting partner expectations.',
     ],
   },
   {
@@ -37,7 +34,7 @@ export const team = [
     image: '/assets/contact-team-4.jpg',
     pos: 'center 22%',
     bio: [
-      'More than 10 years of Project Management experience in different creative fields, like advertising, games, web design, and multi-platform projects. She helped to deliver more than 500+ videos during her carrier with different styles and complexity.',
+      'With over a decade of project management experience across advertising, games, web design, and multiplatform productions, Sasha has helped deliver more than 500 videos across a wide range of styles and complexities. She brings the organizational expertise needed to coordinate creative teams, navigate production challenges, and keep projects moving smoothly from initial brief to final delivery.',
     ],
   },
 ]
@@ -78,7 +75,7 @@ function hourIn(offset, now) {
 export function TeamVariantThree() {
   return (
     <section className="team-board">
-      <h2>The people you’ll talk to</h2>
+      <h2>The crew calling the shots</h2>
       <div className="team-board-grid">
         {team.map((person, index) => (
           <article key={person.name} className="team-board-card">
@@ -110,68 +107,66 @@ export function TeamVariantThree() {
 }
 
 const geoPlaces = [
-  { name: 'USA', x: 22, y: 42, kind: 'lead', label: { x: 2.2, y: 5 } },
-  { name: 'Canada', x: 34, y: 32, kind: 'lead' },
-  { name: 'Canada', x: 37.5, y: 36, kind: 'prod', label: { x: 2, y: 1 } },
-  { name: 'Brazil', x: 38, y: 72, kind: 'prod', label: { x: 2, y: 1 } },
-  { name: 'UK', x: 58, y: 34, kind: 'lead', label: { x: -4.5, y: -1 } },
-  { name: 'Spain', x: 56, y: 42, kind: 'prod', label: { x: -6, y: 2, anchor: 'end' } },
-  { name: 'Poland', x: 64, y: 32, kind: 'prod', label: { x: 1.6, y: -2 } },
-  { name: 'Ukraine', x: 68, y: 36, kind: 'prod', label: { x: 1.8, y: 0.5 } },
-  { name: 'Romania', x: 64, y: 40, kind: 'prod', label: { x: -1, y: 4 } },
-  { name: 'Cyprus', x: 66, y: 48, kind: 'prod', label: { x: 1.8, y: 1 } },
+  { name: 'USA', x: 37.7, y: 51.6 },
+  { name: 'Canada', x: 50.05, y: 47.8 },
+  { name: 'Brazil', x: 58.85, y: 70.6 },
+  { name: 'Spain', x: 68.9, y: 48.8 },
+  { name: 'UK', x: 71.35, y: 40.1 },
+  { name: 'Poland', x: 83.1, y: 37.3 },
+  { name: 'Ukraine', x: 87.2, y: 41.8 },
+  { name: 'Romania', x: 85.5, y: 45.2 },
+  { name: 'Cyprus', x: 87.3, y: 52.7 },
 ]
 
-const geoHours = Array.from({ length: 15 }, (_, index) => {
-  const offset = index - 9
-  const clock = 12 + offset
-  return {
-    offset,
-    time: `${clock}:00`,
-    zone: offset > 0 ? `+${offset}` : `${offset}`,
-    on: [-8, -5, -3, 0, 1, 2].includes(offset),
-  }
-})
+const geoHours = [
+  { time: '3:00', zone: '−9', x: 33.4 },
+  { time: '4:00', zone: '−8', x: 38.1, on: true },
+  { time: '5:00', zone: '−7', x: 42.8 },
+  { time: '6:00', zone: '−6', x: 47.5 },
+  { time: '7:00', zone: '−5', x: 52.2, on: true },
+  { time: '8:00', zone: '−4', x: 56.9 },
+  { time: '9:00', zone: '−3', x: 61.5, on: true },
+  { time: '10:00', zone: '−2', x: 66.2 },
+  { time: '11:00', zone: '−1', x: 70.9 },
+  { time: '12:00', zone: '0', x: 75.6, on: true },
+  { time: '13:00', zone: '+1', x: 80, on: true },
+  { time: '14:00', zone: '+2', x: 84.8, on: true },
+  { time: '15:00', zone: '+3', x: 89.7 },
+  { time: '16:00', zone: '+4', x: 94.3 },
+  { time: '17:00', zone: '+5', x: 99.1 },
+]
 
 export function TimeZones() {
+  const scroller = useRef(null)
+
+  useEffect(() => {
+    const node = scroller.current
+    if (!node) return
+    node.scrollLeft = Math.max(0, (node.scrollWidth - node.clientWidth) / 2)
+  }, [])
+
   return (
     <section className="geo" aria-label="Global Expertise">
-      <h2 className="section-label">Global Expertise</h2>
+      <h2 className="section-label">One studio. Global talent.</h2>
+      <div className="geo-scroll" ref={scroller}>
       <div className="geo-map">
-        <img src="/assets/global-map.svg" alt="" />
-        <div className="geo-meridians" aria-hidden="true" />
+        <img src="/assets/room8-map.svg?v=2" alt="" />
         {geoPlaces.map((place) => (
-          <span
-            key={`${place.name}-${place.kind}-${place.x}`}
-            className={`geo-pin geo-pin--${place.kind}`}
-            style={{ left: `${place.x}%`, top: `${place.y}%` }}
-          >
-            {place.label && (
-              <span
-                className="geo-pin-name"
-                style={{
-                  left: `${place.label.x}em`,
-                  top: `${place.label.y}em`,
-                  textAlign: place.label.anchor === 'end' ? 'right' : 'left',
-                }}
-              >
-                {place.name}
-              </span>
-            )}
+          <span key={place.name} className="geo-place" style={{ left: `${place.x}%`, top: `${place.y}%` }}>
+            {place.name}
+          </span>
+        ))}
+        {geoHours.map((hour) => (
+          <span key={hour.time} className={`geo-hour${hour.on ? ' is-on' : ''}`} style={{ left: `${hour.x}%` }}>
+            <span>{hour.time}</span>
+            <strong>{hour.zone}</strong>
           </span>
         ))}
         <ul className="geo-legend">
           <li><i className="geo-swatch geo-swatch--prod" /> Production</li>
           <li><i className="geo-swatch geo-swatch--lead" /> Leadership and key production roles</li>
         </ul>
-        <ol className="geo-hours">
-          {geoHours.map((hour) => (
-            <li key={hour.offset} className={hour.on ? 'is-on' : undefined}>
-              <span>{hour.time}</span>
-              <strong>{hour.zone}</strong>
-            </li>
-          ))}
-        </ol>
+      </div>
       </div>
     </section>
   )

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { reelSrc, useReel } from './Reel.jsx'
+import { useCallback, useEffect, useState } from 'react'
+import { reelSrc } from './Reel.jsx'
 import Menu from './Menu.jsx'
 import { useRoute } from './nav.jsx'
 import { SiteHeader, SiteFooter } from './SiteChrome.jsx'
@@ -23,7 +23,7 @@ function ProjectCard({ project, onOpen }) {
 
   return (
     <a
-      className={`project-card project-card--${project.size}`}
+      className="project-row"
       href="#projects"
       onMouseMove={(e) => setSpot({ x: e.clientX, y: e.clientY })}
       onMouseLeave={() => setSpot(null)}
@@ -32,8 +32,20 @@ function ProjectCard({ project, onOpen }) {
         onOpen(project)
       }}
     >
+      <div className="project-row-copy">
+        <p className="project-caption-title">{project.title}</p>
+        <div className="project-row-foot">
+          <p className="project-caption-sub">{project.subtitle}</p>
+          <span className="touch-cta">
+            Learn more
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+              <path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" strokeWidth="1.4" />
+            </svg>
+          </span>
+        </div>
+      </div>
       <ProjectMedia
-        className={`project-thumb project-thumb--${project.size}`}
+        className="project-thumb project-thumb--feature"
         image={project.image}
         video={project.video}
         title={project.title}
@@ -42,10 +54,6 @@ function ProjectCard({ project, onOpen }) {
           <img src="/assets/control-volume.svg" alt="" />
         </div>
       </ProjectMedia>
-      <div className="project-caption">
-        <p className="project-caption-title">{project.title}</p>
-        <p className="project-caption-sub">{project.subtitle}</p>
-      </div>
       {spot && (
         <span className="project-cursor" style={{ left: spot.x, top: spot.y }}>
           <img src="/assets/learn-more-figma.svg" alt="" />
@@ -53,6 +61,64 @@ function ProjectCard({ project, onOpen }) {
         </span>
       )}
     </a>
+  )
+}
+
+const nwayParts = [
+  ['46.92%', '27.2%', '42.13%', '45.94%'],
+  ['41.24%', '57.29%', '41.44%', '27.47%'],
+  ['41.27%', '56.11%', '41.44%', '38.64%'],
+  ['41.28%', '56.11%', '41.44%', '38.64%'],
+  ['42.11%', '56.75%', '42.07%', '39.12%'],
+  ['42.21%', '56.8%', '42.1%', '38.36%'],
+  ['42.21%', '56.8%', '42.1%', '38.36%'],
+  ['41.26%', '68.35%', '53.34%', '27.13%'],
+  ['45.87%', '68.21%', '41.48%', '26.55%'],
+  ['41.94%', '68%', '42.42%', '27.17%'],
+  ['41.28%', '60.52%', '49.43%', '30.79%'],
+  ['41.94%', '60.83%', '49.48%', '31.14%'],
+  ['41.94%', '60.83%', '49.48%', '31.14%'],
+  ['49.28%', '60.52%', '41.44%', '30.79%'],
+  ['49.32%', '60.87%', '42.11%', '31.1%'],
+  ['49.32%', '60.87%', '42.11%', '31.1%'],
+  ['40.95%', '60.56%', '49.44%', '39.44%'],
+  ['40.95%', '55.86%', '41.16%', '39.47%'],
+  ['49.28%', '69.2%', '41.11%', '30.79%'],
+  ['49.28%', '60.46%', '41.16%', '30.79%'],
+  ['41%', '60.53%', '49.44%', '30.73%'],
+  ['46.72%', '69.23%', '42.36%', '27.04%'],
+  ['41.9%', '68.83%', '53.13%', '27.48%'],
+  ['41.06%', '69.21%', '41.09%', '26.09%'],
+  ['41.27%', '68.89%', '41.53%', '26.41%'],
+  ['38.98%', '55.24%', '39.14%', '25.51%'],
+  ['39.11%', '59.14%', '49.66%', '29.21%'],
+  ['41.28%', '56.11%', '41.44%', '39.17%'],
+  ['55.23%', '25.79%', '44.42%', '73.64%'],
+]
+
+function NwayMark() {
+  return (
+    <span className="nway-mark" aria-hidden="true">
+      {nwayParts.map(([top, right, bottom, left], index) => (
+        <span key={index} style={{ top, right, bottom, left }}>
+          <img src={`/assets/nway/p${index + 1}.svg`} alt="" />
+        </span>
+      ))}
+    </span>
+  )
+}
+
+function ClientLogos() {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <div className={`clients${open ? ' is-open' : ''}`}>
+      <ClientRow1 />
+      <ClientRow2 />
+      <button type="button" className="clients-more" onClick={() => setOpen((value) => !value)}>
+        {open ? 'Show less' : 'See more'}
+      </button>
+    </div>
   )
 }
 
@@ -73,6 +139,7 @@ function ClientRow1() {
       {cells.map((cell, i) => (
         <div className="client-cell" key={i}>
           {cell.bg && <img className="cell-bg" src={`/assets/${cell.bg}`} alt="" />}
+          {cell.nway && <NwayMark />}
           {cell.logo && (
             <img className={`client-logo ${cell.cls}`} src={`/assets/${cell.logo}`} alt="" />
           )}
@@ -90,7 +157,7 @@ function ClientRow2() {
     { logo: 'rovio.svg', cls: 'client-logo--rovio' },
     { logo: 'group.svg', cls: 'client-logo--scopely' },
     { bg: 'frame878.svg' },
-    { bg: 'frame878.svg' },
+    { nway: true },
     { logo: 'image3442171.png', cls: 'client-logo--image' },
     { logo: 'layer4.svg', cls: 'client-logo--gala' },
   ]
@@ -99,6 +166,7 @@ function ClientRow2() {
       {cells.map((cell, i) => (
         <div className="client-cell" key={i}>
           {cell.bg && <img className="cell-bg" src={`/assets/${cell.bg}`} alt="" />}
+          {cell.nway && <NwayMark />}
           {cell.logo && (
             <img className={`client-logo ${cell.cls}`} src={`/assets/${cell.logo}`} alt="" />
           )}
@@ -144,52 +212,15 @@ export default function App() {
 }
 
 function HeroScreen() {
-  const iframeRef = useRef(null)
-  const playerRef = useReel(iframeRef)
-  const [muted, setMuted] = useState(true)
-  const [paused, setPaused] = useState(false)
-
-  const toggleMute = () => {
-    const player = playerRef.current
-    if (!player) return
-    const next = !muted
-    player.setMuted(next).then(() => setMuted(next)).catch(() => {})
-  }
-
-  const togglePause = () => {
-    const player = playerRef.current
-    if (!player) return
-    const next = !paused
-    const action = next ? player.pause() : player.play()
-    action.then(() => setPaused(next)).catch(() => {})
-  }
-
   return (
     <div className="hero-screen">
       <div className="hero-bg">
         <iframe
-          ref={iframeRef}
           src={reelSrc()}
           title="Heroic showreel"
           tabIndex={-1}
           allow="autoplay; fullscreen; picture-in-picture"
         />
-      </div>
-      <div className="hero-title">
-        <p>We are Heroic</p>
-        <p>The video production studio </p>
-      </div>
-      <div className="hero-controls">
-        <button className="hero-mute" type="button" aria-label={muted ? 'Unmute' : 'Mute'} aria-pressed={muted} onClick={toggleMute}>
-          <span className="glyph hero-controls-icon" style={{ '--glyph': "url('/assets/control-volume.svg')" }} />
-        </button>
-        <button className="hero-pause" type="button" aria-label={paused ? 'Play' : 'Pause'} aria-pressed={paused} onClick={togglePause}>
-          <span className="hero-pause-icon" aria-hidden>
-            <span className="hero-pause-bar-left" />
-            <span className="hero-pause-bar-right" />
-          </span>
-          <span className="hero-pause-text">{paused ? 'play' : 'pause'}</span>
-        </button>
       </div>
     </div>
   )
@@ -206,25 +237,19 @@ function HomePage() {
     </section>
     <div className="page">
         <div className="hero-intro">
-          <p>{`That creates trailers, cinematics, cutscenes, user acquisition & marketing videos for PC, console, a nd mobile games. Heroic\u200B\u200B is a part of Room 8 Group. 60 Amazing Artists,  500+ Projects delivered`}</p>
+          <p>We bring stories to life on screen. Heroic is the global video production studio of Room 8 Group, creating standout trailers, cinematics, cutscenes, and marketing videos for games and beyond.</p>
         </div>
 
       <section className="section projects" id="projects">
         <div className="section-inner">
-          <p className="section-label">Key projects &amp; clients</p>
+          <p className="section-label">our latest projects &amp; clients</p>
         </div>
-        <div className="projects-grid">
-          {[0, 2, 4, 6].map((start) => (
-            <div className="projects-row" key={start}>
-              <ProjectCard project={projects[start]} onOpen={setCaseProject} />
-              <ProjectCard project={projects[start + 1]} onOpen={setCaseProject} />
-            </div>
+        <div className="projects-list">
+          {['hellsinger', 'drone', 'robocop', 'hotel'].map((id) => (
+            <ProjectCard key={id} project={projects.find((item) => item.id === id)} onOpen={setCaseProject} />
           ))}
         </div>
-        <div className="clients">
-          <ClientRow1 />
-          <ClientRow2 />
-        </div>
+        <ClientLogos />
       </section>
 
       <div id="services" className="services-board">

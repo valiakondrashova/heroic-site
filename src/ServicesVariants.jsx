@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link } from './nav.jsx'
 
 const LABEL = 'Our services'
@@ -12,17 +11,17 @@ const services = [
       'Scriptwriting',
       'Storyboarding',
       'Animatics',
-      'Mood boarding',
+      'Moodboarding',
       'Concept art',
       'Color scripts',
-      'Beauty shots production',
+      'Beauty shot production',
     ],
   },
   {
     slug: 'in-game-cutscenes',
     title: 'In-game cutscenes',
     image: '/assets/rect15051.jpg',
-    tags: ['Real-time cutscenes', 'In-engine integration', 'Motion capture & animation cleanup'],
+    tags: ['Real-time cutscenes', 'In-engine integration', 'Motion capture and animation cleanup'],
   },
   {
     slug: 'gameplay-trailers',
@@ -31,8 +30,8 @@ const services = [
     tags: [
       'Capture team',
       'Sound design',
-      'Visual effect animation',
-      'Title cards creation',
+      'Visual effects animation',
+      'Title card creation',
       'Motion design',
       'Editing',
     ],
@@ -42,14 +41,14 @@ const services = [
     title: 'Trailers & cinematics',
     image: '/assets/rect15048.jpg',
     tags: [
-      'Creating assets',
+      'Asset creation',
       'Environment setup',
-      'Visual effect animation',
+      'Visual effects animation',
       'Motion capture',
       'Compositing',
-      'Postproduction editing',
+      'Post-production editing',
       'Sound design',
-      'Rigging & key-frame animation',
+      'Rigging and keyframe animation',
     ],
   },
   {
@@ -57,12 +56,25 @@ const services = [
     title: 'User acquisition videos',
     image: '/assets/rect15052.jpg',
     tags: [
-      '2D Motion graphics creation & animation',
+      '2D motion graphics creation and animation',
       'Localization',
-      'In-game assets adaptation for trailers (2D/3D/animation/VFXs)',
+      'In-game asset adaptation for trailers (2D/3D/animation/VFX)',
       'Gameplay capture',
       'Fake gameplay creation',
       'Resizing',
+    ],
+  },
+  {
+    slug: 'ai-workflows',
+    title: 'AI Workflows',
+    image: '/assets/rect15053.jpg',
+    tags: [
+      'AI-assisted script development',
+      'Storyboarding',
+      'Animatics',
+      'Creative exploration',
+      'Rapid concept iteration',
+      'Streamlined pre-production',
     ],
   },
 ]
@@ -76,15 +88,8 @@ function ArrowMark() {
 }
 
 function ServiceFilmRow({ svc }) {
-  const [spot, setSpot] = useState(null)
-
   return (
-    <Link
-      className="svo-row svo-row--film"
-      href={`/services/${svc.slug}`}
-      onMouseMove={(e) => setSpot({ x: e.clientX, y: e.clientY })}
-      onMouseLeave={() => setSpot(null)}
-    >
+    <Link className="svo-row svo-row--film" href={`/services/${svc.slug}`}>
       <p className="svo-title">
         {svc.slug === 'user-acquisition-videos' ? (
           <>
@@ -105,13 +110,17 @@ function ServiceFilmRow({ svc }) {
             </span>
           ))}
         </p>
-      </div>
-      {spot && (
-        <span className="project-cursor" style={{ left: spot.x, top: spot.y }}>
+        <span className="svo-more">
           <img src="/assets/learn-more-figma.svg" alt="" />
           Learn more
         </span>
-      )}
+        <span className="touch-cta">
+          Learn more
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+            <path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" strokeWidth="1.4" />
+          </svg>
+        </span>
+      </div>
     </Link>
   )
 }

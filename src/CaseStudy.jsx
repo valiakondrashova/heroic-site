@@ -60,7 +60,7 @@ export default function CaseStudy({ open, project, moreImage, onClose }) {
         </div>
 
         <div className="case-study-body">
-          <CaseInfoVariantOne />
+          <CaseInfoVariantOne project={project} />
 
           <div className="case-study-more">
             <p>More videos</p>

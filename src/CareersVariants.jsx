@@ -35,11 +35,11 @@ function JobFacts({ job }) {
   )
 }
 
-function MoreLink() {
+function MoreLink({ label = 'See more details' }) {
   return (
     <span className="crv-more">
       <span className="crv-more-hit">
-        See more details
+        {label}
         <ArrowRight />
       </span>
     </span>
@@ -68,25 +68,26 @@ export function RoomOpportunities() {
       <div className="room-jobs-head">
         <p className="section-label">Looking for other roles?</p>
         <h2 id="room-jobs-title">
-          At Room 8 Group, we have even more career opportunities waiting for you
+          Heroic is just one part of the Room 8 Group story. More opportunities await.
         </h2>
       </div>
       <div className="room-jobs-grid">
-        {roomJobs.slice(0, 3).map((job) => (
-          <Link key={job.id} className="room-job" href={ROOM} target="_blank" rel="noreferrer">
+        {roomJobs.slice(0, 2).map((job) => (
+          <Link key={job.id} className="room-job" href={job.href || ROOM} target="_blank" rel="noreferrer">
             <img className="room-job-logo" src="/assets/r8g-logo.svg" alt="" />
             <p className="crv-card-title">{job.title}</p>
             <JobFacts job={job} />
-            <MoreLink />
+            <MoreLink label="See role" />
           </Link>
         ))}
+        <a className="room-job room-job--all" href={ROOM} target="_blank" rel="noreferrer">
+          <img className="room-job-logo" src="/assets/r8g-logo.svg" alt="" />
+          <p className="room-job-note">
+            Explore open positions across game development, art, technology, QA, and more.
+          </p>
+          <MoreLink label="See all roles at Room 8 Group" />
+        </a>
       </div>
-      <a className="see-jobs" href={ROOM} target="_blank" rel="noreferrer">
-        <span className="crv-more-hit">
-          See all jobs
-          <ArrowRight />
-        </span>
-      </a>
     </section>
   )
 }
