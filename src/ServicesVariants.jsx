@@ -80,9 +80,13 @@ const services = [
 ]
 
 function ArrowMark() {
+  return <span className="svv-link-arrow" aria-hidden="true" />
+}
+
+function RowArrow() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M3 12V13H13V12V11H3V12ZM22 12L12 6.2265V17.7735L22 12Z" fill="currentColor" />
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+      <path d="M1 6H15M15 6L10 1M15 6L10 11" stroke="currentColor" strokeWidth="1.4" />
     </svg>
   )
 }
@@ -90,17 +94,26 @@ function ArrowMark() {
 function ServiceFilmRow({ svc }) {
   return (
     <Link className="svo-row svo-row--film" href={`/services/${svc.slug}`}>
-      <p className="svo-title">
-        {svc.slug === 'user-acquisition-videos' ? (
-          <>
-            User acquisition
-            <br />
-            videos
-          </>
-        ) : (
-          svc.title
-        )}
-      </p>
+      <div className="svo-main">
+        <p className="svo-title">
+          {svc.slug === 'user-acquisition-videos' ? (
+            <>
+              User acquisition
+              <br />
+              videos
+            </>
+          ) : (
+            svc.title
+          )}
+        </p>
+        <span className="svo-go" aria-hidden="true">
+          <RowArrow />
+        </span>
+        <span className="touch-cta">
+          Learn more
+          <RowArrow />
+        </span>
+      </div>
       <div className="svo-side">
         <p className="svo-flow">
           {svc.tags.map((tag, index) => (
@@ -110,16 +123,6 @@ function ServiceFilmRow({ svc }) {
             </span>
           ))}
         </p>
-        <span className="svo-more">
-          <img src="/assets/learn-more-figma.svg" alt="" />
-          Learn more
-        </span>
-        <span className="touch-cta">
-          Learn more
-          <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-            <path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" strokeWidth="1.4" />
-          </svg>
-        </span>
       </div>
     </Link>
   )

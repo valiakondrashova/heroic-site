@@ -86,27 +86,32 @@ function ArrowRight() {
 export function VacancyDescVariantOne() {
   return (
     <section className="vcv vcv1">
-      <div className="vcv1-cols">
+      <div className="vcv1-layout">
         <div className="vcv1-main">
-          <h1 className="vcv-title">{TITLE}</h1>
-          <p className="vcv-lead">{LEAD}</p>
+          <div className="vcv1-head">
+            <h1 className="vcv-title">{TITLE}</h1>
+            <p className="vcv-lead">{LEAD}</p>
+          </div>
 
-          {sections.slice(0, -1).map((s) => (
-            <div key={s.title} className="vcv1-block">
-              <h2>{s.title}</h2>
-              {s.body && <p className="vcv1-body">{s.body}</p>}
-              {s.items && (
-                <ul className="vcv1-list">
-                  {s.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
+          <div className="vcv1-sections">
+            {sections.map((s) => (
+              <div key={s.title} className="vcv1-block">
+                <h2>{s.title}</h2>
+                {s.body && <p className="vcv1-body">{s.body}</p>}
+                {s.items && (
+                  <ul className="vcv1-list">
+                    {s.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
 
         <aside className="vcv1-side">
+          <div className="vcv1-card-track">
           <div className="vcv1-card">
             <h2 className="vcv1-card-title">Role summary</h2>
             <dl>
@@ -122,37 +127,29 @@ export function VacancyDescVariantOne() {
               <ArrowRight />
             </a>
           </div>
-        </aside>
-      </div>
+          </div>
 
-      <div className="vcv1-join">
-        <div className="vcv1-block">
-          <h2>{sections.at(-1).title}</h2>
-          <ul className="vcv1-list">
-            {sections.at(-1).items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-
-        <aside className="vcv1-related">
-          <h2>Related openings</h2>
-          {related.map((title) => (
-            <Link key={title} className="why-room-row" href="/careers/documentation-support-specialist">
-              <span className="why-room-head">
-                <span className="why-room-mark">
-                  <span className="why-room-plus">+</span>
-                  <svg className="why-room-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M3 12V13H13V12V11H3V12ZM22 12L12 6.2265V17.7735L22 12Z" fill="currentColor" />
-                  </svg>
-                </span>
-                <span className="why-room-title">
-                  <RelatedLabel title={title} />
-                </span>
-              </span>
-              <span className="why-room-line" />
-            </Link>
-          ))}
+          <div className="vcv1-related">
+            <h2>Related openings</h2>
+            <div className="vcv1-related-list">
+              {related.map((title) => (
+                <Link key={title} className="why-room-row" href="/careers/documentation-support-specialist">
+                  <span className="why-room-head">
+                    <span className="why-room-mark">
+                      <span className="why-room-plus">+</span>
+                      <svg className="why-room-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M3 12V13H13V12V11H3V12ZM22 12L12 6.2265V17.7735L22 12Z" fill="currentColor" />
+                      </svg>
+                    </span>
+                    <span className="why-room-title">
+                      <RelatedLabel title={title} />
+                    </span>
+                  </span>
+                  <span className="why-room-line" />
+                </Link>
+              ))}
+            </div>
+          </div>
         </aside>
       </div>
     </section>
@@ -201,10 +198,6 @@ function ConsentCopy() {
 }
 
 const CONSENT_TWO = 'I consent to receiving marketing communications from Heroic. I understand I can unsubscribe at any time.'
-
-function useConsents() {
-  return useState([true, true])
-}
 
 function UploadIcon() {
   return (
@@ -258,7 +251,7 @@ export function ApplyFormVariantOne({
   clipEnd,
   fields = 'apply',
 }) {
-  const [checks, setChecks] = useConsents()
+  const [checks, setChecks] = useState(fields === 'contact' ? [true, false] : [true, true])
   const [file, setFile] = useState('')
 
   return (
@@ -277,7 +270,7 @@ export function ApplyFormVariantOne({
           </div>
         </div>
 
-        <form className="apv-apply-form" onSubmit={(e) => e.preventDefault()}>
+        <form className={`apv-apply-form${fields === 'contact' ? ' apv-apply-form--contact' : ''}`} onSubmit={(e) => e.preventDefault()}>
           {fields === 'contact' ? (
             <>
               <label className="apv-line">
@@ -290,7 +283,7 @@ export function ApplyFormVariantOne({
               </label>
               <label className="apv-line apv-line--message">
                 <span>Message</span>
-                <textarea name="message" rows={3} placeholder="Message" />
+                <textarea name="message" rows={1} placeholder="Message" />
               </label>
             </>
           ) : (
@@ -320,7 +313,7 @@ export function ApplyFormVariantOne({
               </label>
               <label className="apv-line apv-line--message">
                 <span>Message</span>
-                <textarea name="message" rows={2} placeholder="Message" />
+                <textarea name="message" rows={1} placeholder="Message" />
               </label>
             </>
           )}

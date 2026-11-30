@@ -42,7 +42,7 @@ export function SiteHeader({ menuOpen = false, onMenu }) {
   }, [path])
 
   return (
-    <header className={`site-header${path === '/' ? ' is-home' : ''}${menuOpen ? ' is-menu' : ''}${scrolled ? ' is-scrolled' : ''}`}>
+    <header className={`site-header${menuOpen ? ' is-menu' : ''}${scrolled ? ' is-scrolled' : ''}`}>
       <Logo onClick={menuOpen ? onMenu : undefined} />
       <button
         className={`site-menu${menuOpen ? ' is-open' : ''}`}
@@ -148,17 +148,22 @@ function BrandFooter() {
 
 function JourneyFooter() {
   return (
-    <footer className="footer">
-      <div className="footer-inner">
-        <div className="footer-left">
+    <footer className="footer footer--journey">
+      <div className="footer-inner footer-inner--journey">
+        <div className="footer-top">
           <div className="footer-journey">
             <p>Start your journey with Heroic</p>
             <Link className="footer-touch" href="/contact">
               get in touch
-              <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-                <path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+                <path d="M1 6H15M15 6L10 1M15 6L10 11" stroke="currentColor" strokeWidth="1.4" />
               </svg>
             </Link>
+          </div>
+          <div className="footer-mark" aria-hidden="true">
+            <div className="ring-shot">
+              <ReelFrame fit="height" title="" start={40} end={42} />
+            </div>
           </div>
         </div>
         <div className="footer-right">
@@ -169,16 +174,6 @@ function JourneyFooter() {
   )
 }
 
-function ReviewLinks() {
-  return (
-    <nav className="review-links" aria-label="Review pages">
-      <Link href="/404">404 page</Link>
-      <Link href="/loading">Loading</Link>
-      <Link href="/cookie-banner">Cookie banner</Link>
-    </nav>
-  )
-}
-
 export function SiteFooter({ variant = 'journey', cta = false }) {
   const brand = variant === 'brand'
 
@@ -186,7 +181,6 @@ export function SiteFooter({ variant = 'journey', cta = false }) {
     <div id="contact">
       {cta && <CtaLandscape />}
       {brand ? <BrandFooter /> : <JourneyFooter />}
-      <ReviewLinks />
     </div>
   )
 }

@@ -10,17 +10,13 @@ const BODY =
 
 const items = ['Game Development', 'Technology', 'Art', 'QA']
 
-function Plus() {
+function SynergyArrow() {
   return (
-    <span className="synv1-plus">+</span>
-  )
-}
-
-function ArrowRight() {
-  return (
-    <svg className="synv1-arrow-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path d="M3 12V13H13V12V11H3V12ZM22 12L12 6.2265V17.7735L22 12Z" fill="currentColor" />
-    </svg>
+    <span className="synv1-arrow" aria-hidden="true">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+        <path d="M1 6H15M15 6L10 1M15 6L10 11" stroke="currentColor" strokeWidth="1.4" />
+      </svg>
+    </span>
   )
 }
 
@@ -48,11 +44,8 @@ function SynergyList() {
           onClick={(event) => event.preventDefault()}
         >
           <span className="synv1-head">
-            <span className="synv1-mark">
-              <Plus />
-              <ArrowRight />
-            </span>
             <p className="synv1-title">{label}</p>
+            <SynergyArrow />
           </span>
           <span className="synv1-line" />
         </a>
@@ -65,8 +58,10 @@ export function SynergyVariantOne() {
   return (
     <section className="section synv" id="about">
       <div className="synv-inner">
-        <p className="section-label">{LABEL}</p>
-        <p className="synergy-heading">{HEADING}</p>
+        <div className="synv-head">
+          <p className="section-label">{LABEL}</p>
+          <p className="synergy-heading">{HEADING}</p>
+        </div>
 
         <div className="synv1-content">
           <BrandCard />

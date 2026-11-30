@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { reelSrc } from './Reel.jsx'
 import Menu from './Menu.jsx'
 import { useRoute } from './nav.jsx'
@@ -17,33 +17,55 @@ import { BootScreen, CookieBanner } from './Overlays.jsx'
 import { servicePages } from './services.js'
 import { projects } from './projects.js'
 import { ProjectMedia } from './ProjectMedia.jsx'
+import { CaseInfoVariantOne } from './CaseStudyVariants.jsx'
 
-function ProjectCard({ project, onOpen }) {
-  const [spot, setSpot] = useState(null)
+function ToggleIcon() {
+  return (
+    <span className="project-toggle" aria-hidden="true">
+      <img src="/assets/project-toggle.svg" alt="" width="32" height="32" />
+    </span>
+  )
+}
+
+function LearnCursor() {
+  const cursor = useRef(null)
+
+  useEffect(() => {
+    const node = cursor.current
+    if (!node) return undefined
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)')
+    const move = (event) => {
+      const hit = event.target.closest?.('.project-row, .svo-row--film, .synv1-row')
+      if (!hit || !fine.matches) {
+        node.classList.remove('is-on')
+        return
+      }
+      node.classList.add('is-on')
+      node.style.left = `${event.clientX}px`
+      node.style.top = `${event.clientY}px`
+    }
+    const hide = () => node.classList.remove('is-on')
+    window.addEventListener('pointermove', move, { passive: true })
+    fine.addEventListener('change', hide)
+    return () => {
+      window.removeEventListener('pointermove', move)
+      fine.removeEventListener('change', hide)
+    }
+  }, [])
 
   return (
-    <a
-      className="project-row"
-      href="#projects"
-      onMouseMove={(e) => setSpot({ x: e.clientX, y: e.clientY })}
-      onMouseLeave={() => setSpot(null)}
-      onClick={(e) => {
-        e.preventDefault()
-        onOpen(project)
-      }}
-    >
-      <div className="project-row-copy">
-        <p className="project-caption-title">{project.title}</p>
-        <div className="project-row-foot">
-          <p className="project-caption-sub">{project.subtitle}</p>
-          <span className="touch-cta">
-            Learn more
-            <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-              <path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" strokeWidth="1.4" />
-            </svg>
-          </span>
-        </div>
-      </div>
+    <span ref={cursor} className="project-cursor" aria-hidden="true">
+      <img src="/assets/learn-more-figma.svg" alt="" />
+      Learn more
+    </span>
+  )
+}
+
+function ProjectCard({ project, expanded, onToggle, onOpen }) {
+  const story = project.story
+
+  return (
+    <article className={`project-row${expanded ? ' is-open' : ''}`}>
       <ProjectMedia
         className="project-thumb project-thumb--feature"
         image={project.image}
@@ -51,78 +73,26 @@ function ProjectCard({ project, onOpen }) {
         title={project.title}
       >
         <div className="project-controls">
-          <img src="/assets/control-volume.svg" alt="" />
+          <img src="/assets/mute-figma.svg" alt="" />
         </div>
       </ProjectMedia>
-      {spot && (
-        <span className="project-cursor" style={{ left: spot.x, top: spot.y }}>
-          <img src="/assets/learn-more-figma.svg" alt="" />
-          Learn more
+      <button type="button" className="project-row-copy" aria-expanded={expanded} onClick={onToggle}>
+        <span className="project-row-meta">
+          <span className="project-caption-title">{project.title}</span>
+          <span className="project-caption-sub">{project.subtitle}</span>
         </span>
-      )}
-    </a>
-  )
-}
-
-const nwayParts = [
-  ['46.92%', '27.2%', '42.13%', '45.94%'],
-  ['41.24%', '57.29%', '41.44%', '27.47%'],
-  ['41.27%', '56.11%', '41.44%', '38.64%'],
-  ['41.28%', '56.11%', '41.44%', '38.64%'],
-  ['42.11%', '56.75%', '42.07%', '39.12%'],
-  ['42.21%', '56.8%', '42.1%', '38.36%'],
-  ['42.21%', '56.8%', '42.1%', '38.36%'],
-  ['41.26%', '68.35%', '53.34%', '27.13%'],
-  ['45.87%', '68.21%', '41.48%', '26.55%'],
-  ['41.94%', '68%', '42.42%', '27.17%'],
-  ['41.28%', '60.52%', '49.43%', '30.79%'],
-  ['41.94%', '60.83%', '49.48%', '31.14%'],
-  ['41.94%', '60.83%', '49.48%', '31.14%'],
-  ['49.28%', '60.52%', '41.44%', '30.79%'],
-  ['49.32%', '60.87%', '42.11%', '31.1%'],
-  ['49.32%', '60.87%', '42.11%', '31.1%'],
-  ['40.95%', '60.56%', '49.44%', '39.44%'],
-  ['40.95%', '55.86%', '41.16%', '39.47%'],
-  ['49.28%', '69.2%', '41.11%', '30.79%'],
-  ['49.28%', '60.46%', '41.16%', '30.79%'],
-  ['41%', '60.53%', '49.44%', '30.73%'],
-  ['46.72%', '69.23%', '42.36%', '27.04%'],
-  ['41.9%', '68.83%', '53.13%', '27.48%'],
-  ['41.06%', '69.21%', '41.09%', '26.09%'],
-  ['41.27%', '68.89%', '41.53%', '26.41%'],
-  ['38.98%', '55.24%', '39.14%', '25.51%'],
-  ['39.11%', '59.14%', '49.66%', '29.21%'],
-  ['41.28%', '56.11%', '41.44%', '39.17%'],
-  ['55.23%', '25.79%', '44.42%', '73.64%'],
-]
-
-function NwayMark() {
-  return (
-    <span className="nway-mark" aria-hidden="true">
-      {nwayParts.map(([top, right, bottom, left], index) => (
-        <span key={index} style={{ top, right, bottom, left }}>
-          <img src={`/assets/nway/p${index + 1}.svg`} alt="" />
-        </span>
-      ))}
-    </span>
+        {story ? <ToggleIcon /> : null}
+      </button>
+      {story && expanded ? (
+        <div className="project-story">
+          <CaseInfoVariantOne inline project={project} onStory={() => onOpen(project)} />
+        </div>
+      ) : null}
+    </article>
   )
 }
 
 function ClientLogos() {
-  const [open, setOpen] = useState(false)
-
-  return (
-    <div className={`clients${open ? ' is-open' : ''}`}>
-      <ClientRow1 />
-      <ClientRow2 />
-      <button type="button" className="clients-more" onClick={() => setOpen((value) => !value)}>
-        {open ? 'Show less' : 'See more'}
-      </button>
-    </div>
-  )
-}
-
-function ClientRow1() {
   const cells = [
     { bg: 'frame875.svg' },
     { logo: 'layer1.svg', cls: 'client-logo--gram' },
@@ -133,40 +103,22 @@ function ClientRow1() {
     { logo: 'logo-playground.png', cls: 'client-logo--playground' },
     { logo: 'zynga.svg', cls: 'client-logo--zynga' },
     { bg: 'frame883.svg' },
-  ]
-  return (
-    <div className="clients-row">
-      {cells.map((cell, i) => (
-        <div className="client-cell" key={i}>
-          {cell.bg && <img className="cell-bg" src={`/assets/${cell.bg}`} alt="" />}
-          {cell.nway && <NwayMark />}
-          {cell.logo && (
-            <img className={`client-logo ${cell.cls}`} src={`/assets/${cell.logo}`} alt="" />
-          )}
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function ClientRow2() {
-  const cells = [
     { bg: 'frame884.svg' },
     { logo: 'g30.svg', cls: 'client-logo--nacon' },
     { bg: 'frame877.svg' },
     { logo: 'rovio.svg', cls: 'client-logo--rovio' },
     { logo: 'group.svg', cls: 'client-logo--scopely' },
     { bg: 'frame878.svg' },
-    { nway: true },
+    { bg: 'nway-cell.png' },
     { logo: 'image3442171.png', cls: 'client-logo--image' },
     { logo: 'layer4.svg', cls: 'client-logo--gala' },
   ]
+
   return (
-    <div className="clients-row">
+    <div className="clients">
       {cells.map((cell, i) => (
         <div className="client-cell" key={i}>
           {cell.bg && <img className="cell-bg" src={`/assets/${cell.bg}`} alt="" />}
-          {cell.nway && <NwayMark />}
           {cell.logo && (
             <img className={`client-logo ${cell.cls}`} src={`/assets/${cell.logo}`} alt="" />
           )}
@@ -228,7 +180,9 @@ function HeroScreen() {
 
 function HomePage() {
   const [caseProject, setCaseProject] = useState(null)
+  const [openId, setOpenId] = useState('hellsinger')
   const moreImage = projects.find((project) => project.id !== caseProject?.id)?.image
+  const featured = ['hellsinger', 'drone', 'robocop', 'hotel']
 
   return (
     <>
@@ -245,8 +199,14 @@ function HomePage() {
           <p className="section-label">our latest projects &amp; clients</p>
         </div>
         <div className="projects-list">
-          {['hellsinger', 'drone', 'robocop', 'hotel'].map((id) => (
-            <ProjectCard key={id} project={projects.find((item) => item.id === id)} onOpen={setCaseProject} />
+          {featured.map((id) => (
+            <ProjectCard
+              key={id}
+              project={projects.find((item) => item.id === id)}
+              expanded={openId === id}
+              onToggle={() => setOpenId((current) => (current === id ? null : id))}
+              onOpen={setCaseProject}
+            />
           ))}
         </div>
         <ClientLogos />
@@ -264,7 +224,8 @@ function HomePage() {
         onClose={() => setCaseProject(null)}
       />
     </div>
-    <SiteFooter variant="brand" cta />
+    <SiteFooter />
+    <LearnCursor />
     </>
   )
 }

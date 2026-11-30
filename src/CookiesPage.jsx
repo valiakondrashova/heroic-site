@@ -3,7 +3,7 @@ import { Link } from './nav.jsx'
 
 export default function CookiesPage({ title = 'Cookies Policy' }) {
   return (
-    <div className="page page--inner">
+    <div className="page page--inner page--policy">
       <article className="policy">
         <h1 className="policy-title">{title}</h1>
         <div className="policy-intro">

@@ -47,7 +47,7 @@ export function ServiceWorkSelected({ service, onOpen }) {
               service.workTitle
             ) : (
               <>
-                From first concept
+                From idea
                 <img src="/assets/svc-idea-arrow.svg" alt="" />
                 to final frame
               </>

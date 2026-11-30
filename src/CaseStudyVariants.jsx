@@ -19,14 +19,14 @@ export const scope = [
   'SFX & Audio integration',
 ]
 
-export function CaseInfoVariantOne({ project }) {
+export function CaseInfoVariantOne({ project, inline = false, onStory }) {
   const story = project?.story
   const paragraphs = story?.details?.length ? story.details : details
   const items = story?.scope?.length ? story.scope : scope
   const [lead, ...rest] = paragraphs
 
   return (
-    <div className="csv csv1">
+    <div className={`csv csv1${inline ? ' csv--inline' : ''}`}>
       <div className="csv1-text">
         <p className="csv-label">details</p>
         <p className="csv1-lead">{lead}</p>
@@ -35,7 +35,14 @@ export function CaseInfoVariantOne({ project }) {
             {text}
           </p>
         ))}
-        <a className="csv-story" href="#" onClick={(event) => event.preventDefault()}>
+        <a
+          className="csv-story"
+          href="#"
+          onClick={(event) => {
+            event.preventDefault()
+            onStory?.(event)
+          }}
+        >
           Read the full story
           <svg width="11" height="10" viewBox="0 0 11 10" fill="none" aria-hidden="true">
             <path d="M1 5H10M10 5L6 1M10 5L6 9" stroke="currentColor" strokeWidth="1.2" />
@@ -44,7 +51,7 @@ export function CaseInfoVariantOne({ project }) {
       </div>
 
       <div className="csv1-scope">
-        <p className="csv-label">Scope of work</p>
+        <p className="csv-label">Scope of work:</p>
         <ul className="csv1-pills">
           {items.map((item) => (
             <li key={item}>{item}</li>

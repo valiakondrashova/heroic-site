@@ -107,7 +107,7 @@ export function CookieBanner({ force = false }) {
         <Link href="/privacy">privacy policy</Link> or the <Link href="/cookies">cookie policy</Link>.
       </p>
       <div className="cookie-bar-actions">
-        <button type="button" onClick={() => choose('all')}>
+        <button type="button" className="is-primary" onClick={() => choose('all')}>
           Accept all
         </button>
         <button type="button" onClick={() => choose('necessary')}>

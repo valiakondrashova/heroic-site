@@ -3,7 +3,7 @@ import { ApplyFormVariantOne, VacancyDescVariantOne } from './VacancyVariants.js
 
 export default function VacancyPage() {
   return (
-    <div className="page page--inner">
+    <div className="page page--inner page--vacancy">
       <VacancyDescVariantOne />
       <ApplyFormVariantOne id="apply" clipStart={49} clipEnd={51} />
       <SiteFooter />

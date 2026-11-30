@@ -35,7 +35,7 @@ export const projects = [
     size: 'large',
     image: '/assets/cover-hammer.png',
     title: "Hammer and Bolter Butcher's Nails",
-    subtitle: 'Warhammer | Game trailer',
+    subtitle: 'Warhammer, Game trailer',
     video: { provider: 'youtube', id: 'IQwGg1hwtX0' },
   },
   {
@@ -43,7 +43,7 @@ export const projects = [
     size: 'small',
     image: '/assets/cover-superior.png',
     title: 'Superior',
-    subtitle: 'GalaGames | Game trailer',
+    subtitle: 'GalaGames, Game trailer',
     video: { provider: 'vimeo', id: '801240616' },
     extras: [
       {
@@ -59,7 +59,7 @@ export const projects = [
     size: 'small',
     image: '/assets/cover-drone.png',
     title: 'Project Drone Galaxy',
-    subtitle: 'Playground Labs | Game trailer',
+    subtitle: 'Playground Labs, Game trailer',
     video: { provider: 'vimeo', id: '800876258' },
     story: {
       details: [
@@ -82,7 +82,7 @@ export const projects = [
     size: 'large',
     image: '/assets/cover-robocop.png',
     title: 'RoboCop: Rogue City',
-    subtitle: 'Nacon | Official Launch Trailer',
+    subtitle: 'Nacon, Official Launch Trailer',
     video: { provider: 'vimeo', id: '880941151' },
     story: {
       details: [
@@ -98,7 +98,7 @@ export const projects = [
     size: 'large',
     image: '/assets/cover-godzilla.png',
     title: 'Godzilla x Kong: Titan Chasers',
-    subtitle: 'Tilting Point | Game trailer',
+    subtitle: 'Tilting Point, Game trailer',
     video: { provider: 'vimeo', id: '1065139398' },
   },
   {
@@ -106,7 +106,7 @@ export const projects = [
     size: 'small',
     image: '/assets/cover-hellsinger.png',
     title: 'Metal: Hellsinger',
-    subtitle: 'Outsiders | Game trailer',
+    subtitle: 'Outsiders, Game trailer',
     video: { provider: 'vimeo', id: '801227487' },
     story: {
       details: [
@@ -122,7 +122,7 @@ export const projects = [
     size: 'small',
     image: '/assets/cover-dragons.png',
     title: 'Merge Dragons',
-    subtitle: 'Gram Games | Game trailer',
+    subtitle: 'Gram Games, Game trailer',
     video: { provider: 'vimeo', id: '800870863' },
   },
   {
@@ -130,7 +130,7 @@ export const projects = [
     size: 'large',
     image: '/assets/cover-hotel.png',
     title: 'Hotel Galactic',
-    subtitle: 'Ancient Forge | Game trailer',
+    subtitle: 'Ancient Forge, Game trailer',
     story: {
       details: [
         'Set in a dreamlike hotel and inspired by the serene aesthetics of Japanese animation, Hotel Galactic is a 2025 game by Ancient Forge for which we were fortunate to craft a reveal trailer.',

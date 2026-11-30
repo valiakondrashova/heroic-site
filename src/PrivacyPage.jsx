@@ -3,7 +3,7 @@ import { Link } from './nav.jsx'
 
 export default function PrivacyPage() {
   return (
-    <div className="page page--inner">
+    <div className="page page--inner page--policy">
       <article className="policy">
         <h1 className="policy-title">Privacy Policy</h1>
         <div className="policy-intro">
@@ -28,7 +28,7 @@ export default function PrivacyPage() {
         <section className="policy-block">
           <h2>2. When does Heroic collect your Personal Data and what information does Heroic collect</h2>
           <div>
-            <p>2.1. While browsing Heroic website</p>
+            <h3>2.1. While browsing Heroic website</h3>
             <p>
               When you browse our official website and its Art or Game Division sections, we may collect two types of Personal Data from you – cookies and IP addresses.
             </p>
@@ -44,15 +44,15 @@ export default function PrivacyPage() {
             <p>
               Also our company uses information that is gathered by Google Analytics but it doesn’t include any Personal Data, only general statistics regarding the number of visitors of the website.
             </p>
-            <p>2.2. While sending a CV via “Join the Team” section of the website or contacting us via Contact form or Submission form</p>
+            <h3>2.2. While sending a CV via “Join the Team” section of the website or contacting us via Contact form or Submission form</h3>
             <p>
               When you are using forms on our website to either contact us, submit some data including but not limited to applying for any Heroic scholarship program or to apply to one of the open applications via “Join the Team” section of our website – you need to fill in some data which could contain – your name, e-mail, biography, name of your company and comment, that may also include your Personal Data. Curriculum vitae (CV) that you send to apply to open applications include Personal Data as well. We need all mentioned Personal Data to know how to contact you, preferred language you use, and to use such information in our further communication.
             </p>
-            <p>2.3. While entering into contractual relations with Heroic by signing agreements or other documents</p>
+            <h3>2.3. While entering into contractual relations with Heroic by signing agreements or other documents</h3>
             <p>
               When we sign agreements with our customers, from provisions of such agreements we may get information regarding employees or attorneys of such customer. Such information may include names, e-mails, addresses, work positions. We need this information to be completely confident that we are entering into a contractual relationship with appropriate persons that represent the interest of a proper company.
             </p>
-            <p>2.4. While participating in Heroic events by filling out the registration forms</p>
+            <h3>2.4. While participating in Heroic events by filling out the registration forms</h3>
             <p>
               When you participate in Heroic online and offline events, you fill out the registration forms that may contain your name, e-mail, biography, name of your company, that may also include your Personal Data. We request this sort of information to know how to contact you and to use it in further communication with our recruiters /or sources teams.
             </p>
@@ -76,13 +76,13 @@ export default function PrivacyPage() {
         <section className="policy-block">
           <h2>5. Who can have access to Personal Data</h2>
           <div>
-            <p>5.1. Heroic affiliated companies and subcontractors that are involved in the provision of services</p>
+            <h3>5.1. Heroic affiliated companies and subcontractors that are involved in the provision of services</h3>
             <p>
               Heroic may disclose your Personal Data to its affiliated companies and subcontractors, who are involved to provision of services to the customer – we guarantee, that based on agreements with such affiliated companies and subcontractors any disclosed Personal Data may be used only with the highest level of data protection that is at least as restrictive as in this Privacy Policy. Such disclosure may occur only when without such disclosure some part of services may not be provided to customers of Heroic.
             </p>
-            <p>5.2. Courts and governmental authorities</p>
+            <h3>5.2. Courts and governmental authorities</h3>
             <p>Heroic may disclose Personal Data to comply with court orders or laws and regulations that require such disclosure.</p>
-            <p>5.3. Marketing platforms</p>
+            <h3>5.3. Marketing platforms</h3>
             <p>
               Heroic may disclose your Personal Data (name and email address only) to Marketing platforms Heroic or its affiliated companies deal with in marketing campaigns for recruitment or scholarship programs. Your Personal Data may be used only with the highest level of data protection that is at least as restrictive as in this Privacy Policy.
             </p>
@@ -95,23 +95,23 @@ export default function PrivacyPage() {
             <p>
               To allow you to protect your Personal Data we guarantee that you can execute rights mentioned below by sending a message to our Data Protection Officer, whose contacts are provided in clause 9 the Privacy Policy. While your Personal Data is gathered by Heroic by any ways that are established in this Privacy Policy, you have such rights:
             </p>
-            <p>6.1 Right of Access and Right to Portability of Personal Data.</p>
+            <h3>6.1 Right of Access and Right to Portability of Personal Data.</h3>
             <p>
               You have the right to access your Personal Data that we hold about you, i.e. the right to require free of charge (i) information whether your Personal Data is retained, (ii) access to and/or (iii) duplicates of the Personal Data retained (for data portability). You can use the right of access and the right to portability of your Personal Data by sending a message to our Data Protection Officer (contacts you can find in clause 9 of the Privacy Policy), who will give you all appropriate information regarding your retained Personal Data.
             </p>
-            <p>6.2 Right to Rectification.</p>
+            <h3>6.2 Right to Rectification.</h3>
             <p>
               If we process your Personal Data, we shall endeavor to ensure by implementing suitable measures that your Personal Data is accurate and up-to-date for the purposes for which it was collected. If your Personal Data that were provided to us were inaccurate or incomplete, you can always update the information you provided by sending a message to our email from “Contact us” section of the website or thru email that is provided in clause 9 of the Privacy Policy.
             </p>
-            <p>6.3. Right to Erasure.</p>
+            <h3>6.3. Right to Erasure.</h3>
             <p>
               You have the right to obtain deletion of Personal Data that were collected concerning you. For any requests for erasure you shall contact our Data Protection Officer via contacts that are provided below. In case of any such request, we will erase all your Personal Data without undue delay.
             </p>
-            <p>6.4 Rights to Restriction of processing and Right to Object.</p>
+            <h3>6.4 Rights to Restriction of processing and Right to Object.</h3>
             <p>
               You have the rights to restrict and/or object processing of your Personal Data by sending a request to our Data Protection Officer, whose contacts are provided in clause 9 of this Privacy Policy.
             </p>
-            <p>6.5. Detailed information regarding rights and restriction of those rights.</p>
+            <h3>6.5. Detailed information regarding rights and restriction of those rights.</h3>
             <p>
               For more detailed information on the abovementioned rights regarding your Personal Data and possible restrictions of those rights, please, read Chapter III (Rights of the data subject) of the official text of GDPR which may be found via the link:{' '}
               <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?qid=1528874672298&uri=CELEX%3A32016R0679" target="_blank" rel="noreferrer">

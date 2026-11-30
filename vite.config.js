@@ -12,11 +12,11 @@ const builtPage = `<!doctype html>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Heroic — Video Production Studio</title>
-    <link rel="stylesheet" href="./assets/style.css?v=20261126">
+    <link rel="stylesheet" href="./assets/style.css?v=20261130">
   </head>
   <body>
     <div id="root"></div>
-    <script src="./assets/app.js?v=20261126"></script>
+    <script src="./assets/app.js?v=20261130"></script>
   </body>
 </html>
 `
